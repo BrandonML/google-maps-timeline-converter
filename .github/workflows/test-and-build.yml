@@ -50,6 +50,15 @@ jobs:
         run: npm run build
         continue-on-error: false
 
+      - name: Verify docs/ matches a fresh build
+        run: |
+          if [ -n "$(git status --porcelain -- docs)" ]; then
+            echo "docs/ is stale. Run 'npm run build' and commit docs/."
+            git status --short -- docs
+            exit 1
+          fi
+          echo "docs/ matches the fresh build"
+
       - name: Verify build output
         run: |
           if [ ! -d "docs" ]; then

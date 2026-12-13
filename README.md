@@ -117,9 +117,9 @@ This project uses **Tailwind CSS v4** with the Vite plugin. The configuration is
 
 - **`vite.config.ts`** - Includes `@tailwindcss/vite` plugin
 - **`postcss.config.js`** - Uses `@tailwindcss/postcss` adapter
-- **`src/index.css`** - Contains `@import "tailwindcss";` and an `@theme` block with the design tokens and keyframes
+- **`src/index.css`** - Contains `@import "tailwindcss" source(none);`, `@source` lines that limit class scanning to `src/` and `index.html` (so markdown edits never change the shipped bundle), and an `@theme` block with the design tokens and keyframes
 
-**Important:** Do NOT mix Tailwind v3 and v4 syntax. Use `@import "tailwindcss";` in your CSS, not the old `@tailwind` directives.
+**Important:** Do NOT mix Tailwind v3 and v4 syntax. Use `@import "tailwindcss"` in your CSS, not the old `@tailwind` directives.
 
 ### Key Features
 
