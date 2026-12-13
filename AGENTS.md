@@ -27,13 +27,13 @@ Client-side app that merges, converts and cleans Google Maps Timeline exports (J
 - `docs/` is generated build output served by GitHub Pages. Never edit it by hand. The Husky pre-commit hook runs format check, lint, tests and `npm run build`, then stages `docs/`; commit the rebuilt `docs/` with the source change that caused it.
 - Tailwind v4 only: use `@import "tailwindcss";`, never v3 `@tailwind` directives.
 - `tools/` holds the optional Google Sheets Apps Script (place-name lookup) with its own README. Its Maps API key is entered by the user, never committed.
-- Privacy: no analytics, no uploads. Test data must be synthetic; never commit real location history.
+- Privacy: no uploads; Google Analytics (GA4 tag in `index.html`) is allowed and disclosed in the README Privacy Note, and events must carry counts only, never file contents or locations. Test data must be synthetic; never commit real location history.
 
 ## 4. Testing specifics
 New logic in `src/lib/` ships with Vitest tests in the same PR. UI changes: manual check with a sample old-format and new-format file, on mobile and desktop widths, with default, loading, empty and error states.
 
 ## 5. Release and deploy
-CI (`.github/workflows/test-and-build.yml`, job "Lint, Test & Build") runs tsc, format check, lint, tests, blocking `npm audit` (high), build, a `docs/` freshness check and output checks on PRs and `main`. Deploy is GitHub Pages from `docs/` on `main`: merging a change that touches `src/`, `index.html`, `public/` or build config changes `docs/` and ships; docs-only (README, tools, AGENTS.md) changes leave `docs/` untouched and ship nothing. After merge, load the live page and confirm the change. Tagging: `tag-release.yml` tags `v<package.json version>` and creates GitHub Release notes. It is inert while the version is `0.0.0`; set a real version (suggest `1.0.0`) in a release PR to start tagging.
+CI (`.github/workflows/test-and-build.yml`, job "Lint, Test & Build") runs tsc, format check, lint, tests, blocking `npm audit` (high), build, a `docs/` freshness check and output checks on PRs and `main`. Deploy is GitHub Pages from `docs/` on `main`: merging a change that touches `src/`, `index.html`, `public/` or build config changes `docs/` and ships; docs-only (README, tools, AGENTS.md) changes leave `docs/` untouched and ship nothing. After merge, load the live page and confirm the change. Tagging: `tag-release.yml` tags `v<package.json version>` and creates GitHub Release notes. Releases: bump `version` in `package.json` and add a Version History row in the README in the release PR; merge creates the tag and Release.
 
 ## 6. Docs map (if you change X, check Y; then search the whole repo)
 | Change | Check |
@@ -45,9 +45,9 @@ CI (`.github/workflows/test-and-build.yml`, job "Lint, Test & Build") runs tsc, 
 | Privacy-relevant behavior | `README.md` Privacy Note |
 
 ## 7. Ask first (repo-specific)
-Anything involving real user data, adding third-party scripts or analytics, changing the hosting setup.
+Anything involving real user data, sending new kinds of data to analytics, changing the hosting setup.
 
 ## 8. Known gotchas
-- No required status check is set on `main` yet (ruleset pending Brandon).
+- The `main` ruleset (require PR and the `Lint, Test & Build` check) is set by Brandon in GitHub settings; agents do not change rulesets.
 - CI fails if `docs/` differs from a fresh build (the Husky hook rebuilds it locally). Do not bypass hooks.
 - Tailwind scans only `src/` and `index.html` (`@source` in `src/index.css`); keep it that way so prose edits never change `docs/`.
