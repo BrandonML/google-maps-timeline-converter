@@ -1,0 +1,6 @@
+docs/
+node_modules/
+package-lock.json
+tools/
+*.md
+index.html

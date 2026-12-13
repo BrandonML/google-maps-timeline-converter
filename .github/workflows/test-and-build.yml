@@ -38,6 +38,9 @@ jobs:
         run: npx tsc --noEmit
         continue-on-error: false
 
+      - name: Check formatting
+        run: npm run format:check
+
       - name: Run ESLint
         run: npm run lint
         continue-on-error: false
@@ -65,18 +68,18 @@ jobs:
             echo "❌ Build failed: docs/ directory not found"
             exit 1
           fi
-          
+
           if [ ! -f "docs/index.html" ]; then
             echo "❌ Build failed: docs/index.html not found"
             exit 1
           fi
-          
+
           ASSET_COUNT=$(find docs -type f \( -name "*.js" -o -name "*.css" \) | wc -l)
           if [ "$ASSET_COUNT" -eq 0 ]; then
             echo "❌ Build failed: no JS/CSS assets generated"
             exit 1
           fi
-          
+
           echo "✅ Build verification passed"
           echo "📦 Build output:"
           echo "   - docs/index.html found"
@@ -94,7 +97,6 @@ jobs:
 
       - name: Audit dependencies
         run: npm audit --audit-level=high
-        continue-on-error: true   # make blocking once the baseline is clean
 
       - name: Upload build artifacts
         if: always()

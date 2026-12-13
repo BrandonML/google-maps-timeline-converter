@@ -50,7 +50,14 @@ interface OptionRowProps {
   isLast?: boolean;
 }
 
-export function OptionRow({ title, description, tip, checked, onChange, isLast = false }: OptionRowProps) {
+export function OptionRow({
+  title,
+  description,
+  tip,
+  checked,
+  onChange,
+  isLast = false,
+}: OptionRowProps) {
   const uid = useId();
   const titleId = `${uid}-title`;
   const descId = `${uid}-desc`;
@@ -60,10 +67,14 @@ export function OptionRow({ title, description, tip, checked, onChange, isLast =
     <div className={`flex items-start gap-3.5 py-3.5 ${isLast ? '' : 'border-b border-divider'}`}>
       <div className="relative min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span id={titleId} className="text-[15px] font-semibold">{title}</span>
+          <span id={titleId} className="text-[15px] font-semibold">
+            {title}
+          </span>
           <InfoTip id={tipId} label={`More information about ${title}`} text={tip} />
         </div>
-        <p id={descId} className="mt-[3px] text-[13.5px] leading-normal text-muted">{description}</p>
+        <p id={descId} className="mt-[3px] text-[13.5px] leading-normal text-muted">
+          {description}
+        </p>
       </div>
       <button
         type="button"

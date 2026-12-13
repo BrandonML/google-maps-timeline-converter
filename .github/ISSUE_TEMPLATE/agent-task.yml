@@ -4,24 +4,28 @@ labels: [chore]
 body:
   - type: textarea
     id: objective
-    attributes: {label: Objective}
-    validations: {required: true}
+    attributes: { label: Objective }
+    validations: { required: true }
   - type: textarea
     id: context
-    attributes: {label: Context}
+    attributes: { label: Context }
   - type: textarea
     id: may
-    attributes: {label: Files that may change}
+    attributes: { label: Files that may change }
   - type: textarea
     id: mustnot
-    attributes: {label: Files that must not change}
+    attributes: { label: Files that must not change }
   - type: textarea
     id: constraints
-    attributes: {label: Constraints, description: "For example: no new dependencies, keep permissions, Manifest V3"}
+    attributes:
+      {
+        label: Constraints,
+        description: 'For example: no new dependencies, keep permissions, Manifest V3',
+      }
   - type: textarea
     id: accept
-    attributes: {label: Acceptance criteria}
-    validations: {required: true}
+    attributes: { label: Acceptance criteria }
+    validations: { required: true }
   - type: textarea
     id: test
-    attributes: {label: Testing steps}
+    attributes: { label: Testing steps }

@@ -1,5 +1,10 @@
-# 1. Run the build
+# 1. Fast guards: formatting, lint and tests
+npm run format:check
+npm run lint
+npm test
+
+# 2. Run the build
 npm run build
 
-# 2. Automatically stage the freshly built docs folder
+# 3. Automatically stage the freshly built docs folder
 git add docs/

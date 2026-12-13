@@ -88,6 +88,13 @@ npm install
 # Run development server
 npm run dev
 
+# Check formatting (Prettier) and lint
+npm run format:check
+npm run lint
+
+# Apply formatting
+npm run format
+
 # Run unit tests
 npm test
 
@@ -97,6 +104,8 @@ npm run build
 # Preview production build
 npm preview
 ```
+
+A Husky pre-commit hook runs the format check, lint and tests, then rebuilds and stages `docs/` (the GitHub Pages output). Commit `docs/` with the source change that caused it; CI fails if `docs/` is stale.
 
 The app will be available at `http://localhost:5173`
 
