@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  checks: write
-  pull-requests: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -19,19 +17,16 @@ jobs:
   test-and-build:
     name: Lint, Test & Build
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        node-version: ['22.x']
+    timeout-minutes: 15
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4.1.0
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version-file: .nvmrc
           cache: 'npm'
 
       - name: Install dependencies
@@ -88,9 +83,13 @@ jobs:
             echo "✅ HTML structure verified"
           fi
 
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+        continue-on-error: true   # make blocking once the baseline is clean
+
       - name: Upload build artifacts
         if: always()
-        uses: actions/upload-artifact@v4.4.3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-output-${{ github.run_id }}
           path: docs/
