@@ -1,4 +1,8 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+
+/* Scan only app code for class names, never markdown or docs, so prose edits cannot change the bundle. */
+@source ".";
+@source "../index.html";
 
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;

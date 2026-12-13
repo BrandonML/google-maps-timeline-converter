@@ -32,7 +32,7 @@ Client-side app that merges, converts and cleans Google Maps Timeline exports (J
 New logic in `src/lib/` ships with Vitest tests in the same PR. UI changes: manual check with a sample old-format and new-format file, on mobile and desktop widths, with default, loading, empty and error states.
 
 ## 5. Release and deploy
-CI (`.github/workflows/test-and-build.yml`, job "Lint, Test & Build") runs tsc, lint, tests, build and output checks on PRs and `main`. Deploy is GitHub Pages from `docs/` on `main`: merging a change that touches `src/`, `index.html`, `public/` or build config changes `docs/` and ships; docs-only (README, tools, AGENTS.md) changes leave `docs/` untouched and ship nothing. After merge, load the live page and confirm the change. Tagging: `tag-release.yml` tags `v<package.json version>` and creates GitHub Release notes. It is inert while the version is `0.0.0`; set a real version (suggest `1.0.0`) in a release PR to start tagging.
+CI (`.github/workflows/test-and-build.yml`, job "Lint, Test & Build") runs tsc, lint, tests, build, a `docs/` freshness check and output checks on PRs and `main`. Deploy is GitHub Pages from `docs/` on `main`: merging a change that touches `src/`, `index.html`, `public/` or build config changes `docs/` and ships; docs-only (README, tools, AGENTS.md) changes leave `docs/` untouched and ship nothing. After merge, load the live page and confirm the change. Tagging: `tag-release.yml` tags `v<package.json version>` and creates GitHub Release notes. It is inert while the version is `0.0.0`; set a real version (suggest `1.0.0`) in a release PR to start tagging.
 
 ## 6. Docs map (if you change X, check Y; then search the whole repo)
 | Change | Check |
@@ -48,4 +48,5 @@ Anything involving real user data, adding third-party scripts or analytics, chan
 
 ## 8. Known gotchas
 - No required status check is set on `main` yet (ruleset pending Brandon).
-- CI does not verify that `docs/` matches a fresh build; the Husky hook does. Do not bypass hooks.
+- CI fails if `docs/` differs from a fresh build (the Husky hook rebuilds it locally). Do not bypass hooks.
+- Tailwind scans only `src/` and `index.html` (`@source` in `src/index.css`); keep it that way so prose edits never change `docs/`.
