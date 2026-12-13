@@ -64,6 +64,8 @@ This app solves these problems by converting, cleaning, and merging your Google 
 
 All file processing happens entirely in your web browser. Your location data never leaves your device or gets uploaded to any server.
 
+The site uses Google Analytics to count anonymous usage events (for example page views, files processed, record counts and downloads). The contents of your files are never sent.
+
 ---
 
 ## For Developers
@@ -186,4 +188,12 @@ This is a utility tool for personal use, but contributions are welcome! Feel fre
 
 ### License
 
-This project is open source and available for personal and commercial use.
+This project is released under the [MIT License](LICENSE), free for personal and commercial use.
+
+### Version History
+
+Releases are tagged `v<version>` with generated notes on the [Releases page](https://github.com/BrandonML/google-maps-timeline-converter/releases). To release: bump `version` in `package.json` in a PR and add a row below; merging to `main` creates the tag and Release.
+
+| Version | Date | Notes |
+| --- | --- | --- |
+| 1.0.0 | 2026-12-13 | First tagged release: MIT license, Prettier, CI checks for `docs/`, current dependencies (Vite 8, ESLint 10, React 19) |
