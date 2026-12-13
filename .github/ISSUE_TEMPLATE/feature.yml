@@ -4,5 +4,5 @@ labels: [enhancement]
 body:
   - type: textarea
     id: what
-    attributes: {label: What and why}
-    validations: {required: true}
+    attributes: { label: What and why }
+    validations: { required: true }

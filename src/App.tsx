@@ -1,7 +1,21 @@
 import { useState, useRef, useEffect, type ChangeEvent, type DragEvent } from 'react';
 import {
-  Upload, Download, MapPin, Activity, FileJson, Info, CircleAlert, ChevronDown, X, RotateCcw, Coffee,
-  Check, Lock, Layers, Package, Terminal,
+  Upload,
+  Download,
+  MapPin,
+  Activity,
+  FileJson,
+  Info,
+  CircleAlert,
+  ChevronDown,
+  X,
+  RotateCcw,
+  Coffee,
+  Check,
+  Lock,
+  Layers,
+  Package,
+  Terminal,
 } from 'lucide-react';
 import { OptionRow } from './components/OptionRow';
 import { sniffFileFormat, type FileFormat } from './lib/detectFormat';
@@ -10,13 +24,17 @@ import { formatFileSize, percentRemoved, pluralize } from './lib/format';
 // Add Global Types for GA4 and JSZip
 declare global {
   interface Window {
-    gtag: (command: 'event' | 'config' | 'js', eventNameOrId: string, eventParameters?: Record<string, unknown>) => void;
+    gtag: (
+      command: 'event' | 'config' | 'js',
+      eventNameOrId: string,
+      eventParameters?: Record<string, unknown>,
+    ) => void;
     dataLayer: unknown[];
   }
 }
 
 declare const JSZip: {
-  new(): JSZipInstance;
+  new (): JSZipInstance;
 };
 
 interface JSZipInstance {
@@ -106,7 +124,8 @@ const FORMAT_TAGS: Record<FileEntry['format'], { label: string; className: strin
 
 const linkClass = 'text-link underline underline-offset-2 hover:text-link-hover';
 const cardClass = 'rounded-2xl border border-line bg-white';
-const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+const focusRing =
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function Spinner({ className = '' }: { className?: string }) {
@@ -191,7 +210,10 @@ export default function App() {
     const heading = resultsHeadingRef.current;
     if (!heading) return;
     heading.focus({ preventScroll: true });
-    heading.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    heading.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'start',
+    });
   }, [results]);
 
   const registerDownload = () => {
@@ -252,12 +274,13 @@ export default function App() {
     segments.forEach((segment: unknown, index: number) => {
       try {
         const seg = segment as Record<string, unknown>;
-        
+
         if (seg.visit) {
           const visit = seg.visit as Record<string, unknown>;
           const topCandidate = (visit.topCandidate || {}) as Record<string, unknown>;
 
-          let lat = 0, lng = 0;
+          let lat = 0,
+            lng = 0;
           if (typeof topCandidate.placeLocation === 'string') {
             const coords = parseLatLng(topCandidate.placeLocation);
             lat = coords.lat;
@@ -277,22 +300,26 @@ export default function App() {
                 latitudeE7: Math.round(lat * 1e7),
                 longitudeE7: Math.round(lng * 1e7),
                 placeId: (topCandidate.placeId as string) || '',
-                name: (topCandidate.placeLocation && typeof topCandidate.placeLocation === 'object' 
-                  ? (topCandidate.placeLocation as Record<string, unknown>).name 
-                  : '') as string || '',
-                address: (topCandidate.placeLocation && typeof topCandidate.placeLocation === 'object'
-                  ? (topCandidate.placeLocation as Record<string, unknown>).address
-                  : '') as string || '',
-                semanticType: (topCandidate.semanticType as string) || 'TYPE_UNKNOWN'
+                name:
+                  ((topCandidate.placeLocation && typeof topCandidate.placeLocation === 'object'
+                    ? (topCandidate.placeLocation as Record<string, unknown>).name
+                    : '') as string) || '',
+                address:
+                  ((topCandidate.placeLocation && typeof topCandidate.placeLocation === 'object'
+                    ? (topCandidate.placeLocation as Record<string, unknown>).address
+                    : '') as string) || '',
+                semanticType: (topCandidate.semanticType as string) || 'TYPE_UNKNOWN',
               },
               duration: {
                 startTimestamp: (seg.startTime || seg.startTimestamp) as string,
-                endTimestamp: (seg.endTime || seg.endTimestamp) as string
+                endTimestamp: (seg.endTime || seg.endTimestamp) as string,
               },
               centerLatE7: Math.round(lat * 1e7),
               centerLngE7: Math.round(lng * 1e7),
-              visitConfidence: Math.round((parseFloat((visit.probability as string) || '0') || 0) * 100)
-            }
+              visitConfidence: Math.round(
+                (parseFloat((visit.probability as string) || '0') || 0) * 100,
+              ),
+            },
           });
         } else if (seg.activity) {
           const activity = seg.activity as Record<string, unknown>;
@@ -320,28 +347,32 @@ export default function App() {
 
           const topCandidate = (activity.topCandidate || {}) as Record<string, unknown>;
 
-          const activities = topCandidate.type ? [{
-            activityType: topCandidate.type as string,
-            probability: parseFloat((topCandidate.probability as string) || '0') || 0
-          }] : [];
+          const activities = topCandidate.type
+            ? [
+                {
+                  activityType: topCandidate.type as string,
+                  probability: parseFloat((topCandidate.probability as string) || '0') || 0,
+                },
+              ]
+            : [];
 
           timelineObjects.push({
             activitySegment: {
               startLocation: {
                 latitudeE7: Math.round(startCoords.lat * 1e7),
-                longitudeE7: Math.round(startCoords.lng * 1e7)
+                longitudeE7: Math.round(startCoords.lng * 1e7),
               },
               endLocation: {
                 latitudeE7: Math.round(endCoords.lat * 1e7),
-                longitudeE7: Math.round(endCoords.lng * 1e7)
+                longitudeE7: Math.round(endCoords.lng * 1e7),
               },
               duration: {
                 startTimestamp: (seg.startTime || seg.startTimestamp) as string,
-                endTimestamp: (seg.endTime || seg.endTimestamp) as string
+                endTimestamp: (seg.endTime || seg.endTimestamp) as string,
               },
               distance: parseFloat((activity.distanceMeters as string) || '0') || 0,
-              activities: activities
-            }
+              activities: activities,
+            },
           });
         } else if (seg.timelinePath) {
           const path = seg.timelinePath as Array<{ point: string }>;
@@ -353,17 +384,17 @@ export default function App() {
               activitySegment: {
                 startLocation: {
                   latitudeE7: Math.round(firstPoint.lat * 1e7),
-                  longitudeE7: Math.round(firstPoint.lng * 1e7)
+                  longitudeE7: Math.round(firstPoint.lng * 1e7),
                 },
                 endLocation: {
                   latitudeE7: Math.round(lastPoint.lat * 1e7),
-                  longitudeE7: Math.round(lastPoint.lng * 1e7)
+                  longitudeE7: Math.round(lastPoint.lng * 1e7),
                 },
                 duration: {
                   startTimestamp: (seg.startTime || seg.startTimestamp) as string,
-                  endTimestamp: (seg.endTime || seg.endTimestamp) as string
-                }
-              }
+                  endTimestamp: (seg.endTime || seg.endTimestamp) as string,
+                },
+              },
             });
           }
         }
@@ -377,7 +408,7 @@ export default function App() {
     return { timelineObjects, logs };
   };
 
-const cleanData = (timelineObjects: TimelineObject[]): CleanDataResult => {
+  const cleanData = (timelineObjects: TimelineObject[]): CleanDataResult => {
     let cleaned = [...timelineObjects];
     let removedActivities = 0;
     let removedDuplicates = 0;
@@ -395,7 +426,7 @@ const cleanData = (timelineObjects: TimelineObject[]): CleanDataResult => {
       const getRecordScore = (obj: TimelineObject): number => {
         const loc = obj.placeVisit?.location;
         if (!loc) return 0;
-        
+
         let score = 0;
         if (loc.name && loc.name.trim() !== '') score += 2;
         if (loc.address && loc.address.trim() !== '') score += 1;
@@ -478,14 +509,23 @@ const cleanData = (timelineObjects: TimelineObject[]): CleanDataResult => {
       stats: {
         removedActivities,
         removedDuplicates,
-        totalRemoved: removedActivities + removedDuplicates
-      }
+        totalRemoved: removedActivities + removedDuplicates,
+      },
     };
   };
 
   const convertToCSV = (data: TimelineObject[]): string => {
     const rows: (string | number)[][] = [];
-    rows.push(['Type', 'Name', 'Address', 'Latitude', 'Longitude', 'Start Time', 'End Time', 'PlaceId']);
+    rows.push([
+      'Type',
+      'Name',
+      'Address',
+      'Latitude',
+      'Longitude',
+      'Start Time',
+      'End Time',
+      'PlaceId',
+    ]);
 
     data.forEach((obj) => {
       if (obj.placeVisit) {
@@ -499,7 +539,7 @@ const cleanData = (timelineObjects: TimelineObject[]): CleanDataResult => {
           loc.longitudeE7 / 1e7,
           pv.duration.startTimestamp,
           pv.duration.endTimestamp,
-          loc.placeId || ''
+          loc.placeId || '',
         ]);
       } else if (obj.activitySegment) {
         const as = obj.activitySegment;
@@ -512,23 +552,31 @@ const cleanData = (timelineObjects: TimelineObject[]): CleanDataResult => {
           (as.startLocation.longitudeE7 ?? 0) / 1e7,
           as.duration.startTimestamp,
           as.duration.endTimestamp,
-          ''
+          '',
         ]);
       }
     });
 
-    return rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+    return rows
+      .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
   };
 
   const escapeXml = (unsafe: string): string => {
     return unsafe.replace(/[<>&"']/g, (c: string) => {
       switch (c) {
-        case '<': return '&lt;';
-        case '>': return '&gt;';
-        case '&': return '&amp;';
-        case '"': return '&quot;';
-        case "'": return '&apos;';
-        default: return c;
+        case '<':
+          return '&lt;';
+        case '>':
+          return '&gt;';
+        case '&':
+          return '&amp;';
+        case '"':
+          return '&quot;';
+        case "'":
+          return '&apos;';
+        default:
+          return c;
       }
     });
   };
@@ -576,7 +624,10 @@ End: ${pv.duration.endTimestamp}]]></description>
     return kml;
   };
 
-  const splitIntoChunks = (data: TimelineObject[], chunkSize: number = 2000): TimelineObject[][] => {
+  const splitIntoChunks = (
+    data: TimelineObject[],
+    chunkSize: number = 2000,
+  ): TimelineObject[][] => {
     const chunks: TimelineObject[][] = [];
     for (let i = 0; i < data.length; i += chunkSize) {
       chunks.push(data.slice(i, i + chunkSize));
@@ -587,14 +638,18 @@ End: ${pv.duration.endTimestamp}]]></description>
   const addFiles = (newFiles: File[]) => {
     if (newFiles.length === 0) return;
 
-    const entries: FileEntry[] = newFiles.map(file => ({ id: nextFileId.current++, file, format: 'checking' }));
-    setFiles(prevFiles => [...prevFiles, ...entries]);
+    const entries: FileEntry[] = newFiles.map((file) => ({
+      id: nextFileId.current++,
+      file,
+      format: 'checking',
+    }));
+    setFiles((prevFiles) => [...prevFiles, ...entries]);
     setError(null);
 
     // Label each file (Pre-2024 / 2024+) from a small sample of its contents.
-    entries.forEach(entry => {
-      void sniffFileFormat(entry.file).then(format => {
-        setFiles(prevFiles => prevFiles.map(f => (f.id === entry.id ? { ...f, format } : f)));
+    entries.forEach((entry) => {
+      void sniffFileFormat(entry.file).then((format) => {
+        setFiles((prevFiles) => prevFiles.map((f) => (f.id === entry.id ? { ...f, format } : f)));
       });
     });
   };
@@ -628,14 +683,16 @@ End: ${pv.duration.endTimestamp}]]></description>
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const droppedFiles = Array.from(e.dataTransfer.files);
       // Filter out non-JSON files
-      const jsonFiles = droppedFiles.filter(file => file.name.toLowerCase().endsWith('.json') || file.type === 'application/json');
+      const jsonFiles = droppedFiles.filter(
+        (file) => file.name.toLowerCase().endsWith('.json') || file.type === 'application/json',
+      );
 
       addFiles(jsonFiles);
     }
   };
 
   const removeFile = (idToRemove: number) => {
-    setFiles(prevFiles => prevFiles.filter(f => f.id !== idToRemove));
+    setFiles((prevFiles) => prevFiles.filter((f) => f.id !== idToRemove));
     if (error?.fileId === idToRemove) setError(null);
   };
 
@@ -661,7 +718,7 @@ End: ${pv.duration.endTimestamp}]]></description>
   const retryWithoutFailedFile = () => {
     if (error?.fileId === undefined) return;
 
-    const remaining = files.filter(f => f.id !== error.fileId);
+    const remaining = files.filter((f) => f.id !== error.fileId);
     setFiles(remaining);
     setError(null);
 
@@ -717,7 +774,9 @@ End: ${pv.duration.endTimestamp}]]></description>
           if (Array.isArray(data)) {
             allLogs.push(`[${file.name}] Data is an array with ${data.length} elements`);
           } else if (typeof data === 'object' && data !== null) {
-            allLogs.push(`[${file.name}] Data is an object with keys: ${Object.keys(data).join(', ')}`);
+            allLogs.push(
+              `[${file.name}] Data is an object with keys: ${Object.keys(data).join(', ')}`,
+            );
           }
 
           const dataObj = data as NewFormatData | OldFormatData;
@@ -781,13 +840,13 @@ End: ${pv.duration.endTimestamp}]]></description>
         oldFormatJson: JSON.stringify(finalData, null, 2),
         csv: csvFiles,
         kml: kmlFiles,
-        visitCount: cleaned.filter(o => o.placeVisit).length,
-        activityCount: cleaned.filter(o => o.activitySegment).length,
+        visitCount: cleaned.filter((o) => o.placeVisit).length,
+        activityCount: cleaned.filter((o) => o.activitySegment).length,
         totalCount: cleaned.length,
         originalCount: combinedTimelineObjects.length,
         fileCount: entries.length,
         cleaningStats: stats,
-        processingLogs: allLogs
+        processingLogs: allLogs,
       });
       setIsIntroExpanded(false);
 
@@ -795,8 +854,8 @@ End: ${pv.duration.endTimestamp}]]></description>
         window.gtag('event', 'processing_complete', {
           total_records: cleaned.length,
           original_records: combinedTimelineObjects.length,
-          visit_count: cleaned.filter(o => o.placeVisit).length,
-          activity_count: cleaned.filter(o => o.activitySegment).length,
+          visit_count: cleaned.filter((o) => o.placeVisit).length,
+          activity_count: cleaned.filter((o) => o.activitySegment).length,
           csv_file_count: csvFiles.length,
         });
       }
@@ -871,9 +930,10 @@ End: ${pv.duration.endTimestamp}]]></description>
       const zip = new JSZip();
 
       files.forEach((content, index) => {
-        const filename = files.length === 1
-          ? `${baseName}.${extension}`
-          : `${baseName}_part${index + 1}.${extension}`;
+        const filename =
+          files.length === 1
+            ? `${baseName}.${extension}`
+            : `${baseName}_part${index + 1}.${extension}`;
         zip.file(filename, content);
       });
 
@@ -889,7 +949,9 @@ End: ${pv.duration.endTimestamp}]]></description>
       registerDownload();
     } catch (err) {
       console.error('Error creating zip:', err);
-      setError({ message: 'Failed to create zip file. Please try downloading files individually.' });
+      setError({
+        message: 'Failed to create zip file. Please try downloading files individually.',
+      });
       if (window.gtag) {
         window.gtag('event', 'exception', {
           description: 'Failed to create zip file',
@@ -949,7 +1011,8 @@ End: ${pv.duration.endTimestamp}]]></description>
                   {pluralize(r.totalCount, 'record')} ready
                 </h2>
                 <p className="mt-[3px] text-sm text-muted">
-                  {r.fileCount > 1 ? 'Merged' : 'Converted'} {pluralize(r.fileCount, 'file')} · {reduction}% smaller than the original
+                  {r.fileCount > 1 ? 'Merged' : 'Converted'} {pluralize(r.fileCount, 'file')} ·{' '}
+                  {reduction}% smaller than the original
                 </p>
               </div>
             </div>
@@ -966,28 +1029,53 @@ End: ${pv.duration.endTimestamp}]]></description>
           <div className="flex flex-col gap-2.5">
             <div aria-hidden="true" className="flex h-2.5 overflow-hidden rounded-full bg-divider">
               <div className="bg-primary" style={{ width: percentOfOriginal(r.totalCount) }} />
-              <div className="bg-[oklch(0.78_0.08_262)]" style={{ width: percentOfOriginal(r.cleaningStats.removedDuplicates) }} />
-              <div className="bg-[oklch(0.9_0.02_262)]" style={{ width: percentOfOriginal(r.cleaningStats.removedActivities) }} />
+              <div
+                className="bg-[oklch(0.78_0.08_262)]"
+                style={{ width: percentOfOriginal(r.cleaningStats.removedDuplicates) }}
+              />
+              <div
+                className="bg-[oklch(0.9_0.02_262)]"
+                style={{ width: percentOfOriginal(r.cleaningStats.removedActivities) }}
+              />
             </div>
             <div className="flex flex-wrap gap-x-[18px] gap-y-1.5 text-[13px] text-body">
               <span className="flex items-center gap-1.5">
                 <span aria-hidden="true" className="h-2 w-2 rounded-[2px] bg-primary" />
-                Kept <strong className="font-mono font-medium text-ink">{r.totalCount.toLocaleString()}</strong>
+                Kept{' '}
+                <strong className="font-mono font-medium text-ink">
+                  {r.totalCount.toLocaleString()}
+                </strong>
               </span>
               {r.cleaningStats.removedDuplicates > 0 && (
                 <span className="flex items-center gap-1.5">
-                  <span aria-hidden="true" className="h-2 w-2 rounded-[2px] bg-[oklch(0.78_0.08_262)]" />
-                  Duplicates removed <strong className="font-mono font-medium text-ink">{r.cleaningStats.removedDuplicates.toLocaleString()}</strong>
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-[2px] bg-[oklch(0.78_0.08_262)]"
+                  />
+                  Duplicates removed{' '}
+                  <strong className="font-mono font-medium text-ink">
+                    {r.cleaningStats.removedDuplicates.toLocaleString()}
+                  </strong>
                 </span>
               )}
               {r.cleaningStats.removedActivities > 0 && (
                 <span className="flex items-center gap-1.5">
-                  <span aria-hidden="true" className="h-2 w-2 rounded-[2px] bg-[oklch(0.9_0.02_262)]" />
-                  Activities removed <strong className="font-mono font-medium text-ink">{r.cleaningStats.removedActivities.toLocaleString()}</strong>
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-[2px] bg-[oklch(0.9_0.02_262)]"
+                  />
+                  Activities removed{' '}
+                  <strong className="font-mono font-medium text-ink">
+                    {r.cleaningStats.removedActivities.toLocaleString()}
+                  </strong>
                 </span>
               )}
               <span className="ml-auto">
-                of <strong className="font-mono font-medium text-ink">{r.originalCount.toLocaleString()}</strong> original
+                of{' '}
+                <strong className="font-mono font-medium text-ink">
+                  {r.originalCount.toLocaleString()}
+                </strong>{' '}
+                original
               </span>
             </div>
           </div>
@@ -1017,7 +1105,8 @@ End: ${pv.duration.endTimestamp}]]></description>
             <div className="flex items-start gap-2.5 rounded-[10px] bg-primary-tint px-3.5 py-3 text-[13.5px] leading-normal text-[oklch(0.38_0.1_262)]">
               <Package size={16} className="mt-0.5 flex-none" aria-hidden="true" />
               <span>
-                Split into <strong>{parts} files</strong> of ≤2,000 records each. CSV and KML download as a .zip. Import each file as its own layer.
+                Split into <strong>{parts} files</strong> of ≤2,000 records each. CSV and KML
+                download as a .zip. Import each file as its own layer.
               </span>
             </div>
           )}
@@ -1026,14 +1115,20 @@ End: ${pv.duration.endTimestamp}]]></description>
             <div className="flex flex-col gap-2.5 rounded-xl border-[1.5px] border-primary bg-[oklch(0.985_0.008_262)] p-4">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[15px] font-semibold">CSV</span>
-                <span className="rounded-full bg-[oklch(0.94_0.04_262)] px-2 py-0.5 text-[11px] font-semibold text-link">Recommended</span>
+                <span className="rounded-full bg-[oklch(0.94_0.04_262)] px-2 py-0.5 text-[11px] font-semibold text-link">
+                  Recommended
+                </span>
               </div>
-              <p className="m-0 flex-1 text-[13px] leading-normal text-muted">Google My Maps, Excel and Sheets</p>
+              <p className="m-0 flex-1 text-[13px] leading-normal text-muted">
+                Google My Maps, Excel and Sheets
+              </p>
               <button
                 type="button"
-                onClick={() => (isSplit
-                  ? downloadZip(r.csv, 'timeline_converted', 'csv')
-                  : downloadFile(r.csv[0], 'timeline_converted.csv', 'text/csv'))}
+                onClick={() =>
+                  isSplit
+                    ? downloadZip(r.csv, 'timeline_converted', 'csv')
+                    : downloadFile(r.csv[0], 'timeline_converted.csv', 'text/csv')
+                }
                 disabled={loadingZipFormat !== null}
                 className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[9px] bg-primary text-sm font-semibold text-white hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70 ${focusRing}`}
               >
@@ -1043,12 +1138,20 @@ End: ${pv.duration.endTimestamp}]]></description>
 
             <div className="flex flex-col gap-2.5 rounded-xl border border-line p-4">
               <span className="font-mono text-[15px] font-semibold">KML</span>
-              <p className="m-0 flex-1 text-[13px] leading-normal text-muted">Google Earth and other mapping software</p>
+              <p className="m-0 flex-1 text-[13px] leading-normal text-muted">
+                Google Earth and other mapping software
+              </p>
               <button
                 type="button"
-                onClick={() => (isSplit
-                  ? downloadZip(r.kml, 'timeline_converted', 'kml')
-                  : downloadFile(r.kml[0], 'timeline_converted.kml', 'application/vnd.google-earth.kml+xml'))}
+                onClick={() =>
+                  isSplit
+                    ? downloadZip(r.kml, 'timeline_converted', 'kml')
+                    : downloadFile(
+                        r.kml[0],
+                        'timeline_converted.kml',
+                        'application/vnd.google-earth.kml+xml',
+                      )
+                }
                 disabled={loadingZipFormat !== null}
                 className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[9px] border border-[oklch(0.88_0.005_260)] bg-white text-sm font-semibold text-[oklch(0.25_0.02_260)] hover:bg-tile disabled:cursor-not-allowed disabled:opacity-60 ${focusRing}`}
               >
@@ -1058,10 +1161,14 @@ End: ${pv.duration.endTimestamp}]]></description>
 
             <div className="flex flex-col gap-2.5 rounded-xl border border-line p-4">
               <span className="font-mono text-[15px] font-semibold">JSON</span>
-              <p className="m-0 flex-1 text-[13px] leading-normal text-muted">Permanent backup in the unified Google format</p>
+              <p className="m-0 flex-1 text-[13px] leading-normal text-muted">
+                Permanent backup in the unified Google format
+              </p>
               <button
                 type="button"
-                onClick={() => downloadFile(r.oldFormatJson, 'timeline_converted.json', 'application/json')}
+                onClick={() =>
+                  downloadFile(r.oldFormatJson, 'timeline_converted.json', 'application/json')
+                }
                 className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[9px] border border-[oklch(0.88_0.005_260)] bg-white text-sm font-semibold text-[oklch(0.25_0.02_260)] hover:bg-tile ${focusRing}`}
               >
                 <Download size={15} aria-hidden="true" />
@@ -1079,7 +1186,11 @@ End: ${pv.duration.endTimestamp}]]></description>
           <p className="m-0 flex gap-2 text-[13px] leading-normal text-muted">
             <Info size={14} className="mt-0.5 flex-none" aria-hidden="true" />
             <span>
-              Records from <code className="rounded bg-divider px-[5px] py-px font-mono text-xs">Timeline.json</code> don't include place names. Only the older format has them.
+              Records from{' '}
+              <code className="rounded bg-divider px-[5px] py-px font-mono text-xs">
+                Timeline.json
+              </code>{' '}
+              don't include place names. Only the older format has them.
             </span>
           </p>
         </section>
@@ -1108,7 +1219,8 @@ End: ${pv.duration.endTimestamp}]]></description>
                 {hasDownloaded ? 'Your download has started' : 'Saved you an hour of cleanup?'}
               </h3>
               <p className="m-0 mt-1 text-sm leading-[1.55] text-pretty text-[oklch(0.38_0.03_80)]">
-                This tool is free, ad-free and built by one person. If it saved you an hour of cleanup, a coffee keeps it running.
+                This tool is free, ad-free and built by one person. If it saved you an hour of
+                cleanup, a coffee keeps it running.
               </p>
             </div>
             <a
@@ -1133,24 +1245,57 @@ End: ${pv.duration.endTimestamp}]]></description>
           <h2 className="m-0 text-[17px] font-semibold">Make your map in Google My Maps</h2>
           <ol className="m-0 flex list-none flex-col gap-3 p-0 text-sm leading-[1.55] text-body">
             <li className="flex gap-3">
-              <span className="h-[22px] w-[22px] flex-none rounded-full bg-divider text-center font-mono text-xs leading-[22px] font-medium text-body">1</span>
-              <span>Open <a href="https://www.google.com/mymaps" target="_blank" rel="noopener noreferrer" className={linkClass}>Google My Maps</a> and click <strong className="font-semibold text-ink">Create a new map → Import</strong>.</span>
+              <span className="h-[22px] w-[22px] flex-none rounded-full bg-divider text-center font-mono text-xs leading-[22px] font-medium text-body">
+                1
+              </span>
+              <span>
+                Open{' '}
+                <a
+                  href="https://www.google.com/mymaps"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  Google My Maps
+                </a>{' '}
+                and click{' '}
+                <strong className="font-semibold text-ink">Create a new map → Import</strong>.
+              </span>
             </li>
             <li className="flex gap-3">
-              <span className="h-[22px] w-[22px] flex-none rounded-full bg-divider text-center font-mono text-xs leading-[22px] font-medium text-body">2</span>
-              <span>Upload your CSV or KML. Pick <strong className="font-semibold text-ink">Latitude/Longitude</strong> for position and <strong className="font-semibold text-ink">Name</strong> for marker titles.</span>
+              <span className="h-[22px] w-[22px] flex-none rounded-full bg-divider text-center font-mono text-xs leading-[22px] font-medium text-body">
+                2
+              </span>
+              <span>
+                Upload your CSV or KML. Pick{' '}
+                <strong className="font-semibold text-ink">Latitude/Longitude</strong> for position
+                and <strong className="font-semibold text-ink">Name</strong> for marker titles.
+              </span>
             </li>
             {isSplit && (
               <li className="flex gap-3">
-                <span className="h-[22px] w-[22px] flex-none rounded-full bg-[oklch(0.94_0.04_262)] text-center font-mono text-xs leading-[22px] font-medium text-[oklch(0.45_0.2_262)]">3</span>
-                <span><strong className="font-semibold text-ink">Multiple files:</strong> after the first import, click <strong className="font-semibold text-ink">Add layer</strong> and import the next file. Repeat for all {parts}.</span>
+                <span className="h-[22px] w-[22px] flex-none rounded-full bg-[oklch(0.94_0.04_262)] text-center font-mono text-xs leading-[22px] font-medium text-[oklch(0.45_0.2_262)]">
+                  3
+                </span>
+                <span>
+                  <strong className="font-semibold text-ink">Multiple files:</strong> after the
+                  first import, click <strong className="font-semibold text-ink">Add layer</strong>{' '}
+                  and import the next file. Repeat for all {parts}.
+                </span>
               </li>
             )}
           </ol>
           {r.totalCount > 10000 && (
-            <div role="alert" className="flex gap-2.5 rounded-[10px] bg-danger-tint px-3.5 py-3 text-[13.5px] leading-normal text-danger-ink">
+            <div
+              role="alert"
+              className="flex gap-2.5 rounded-[10px] bg-danger-tint px-3.5 py-3 text-[13.5px] leading-normal text-danger-ink"
+            >
               <CircleAlert size={16} className="mt-0.5 flex-none text-danger" aria-hidden="true" />
-              <span><strong>Over the My Maps limit.</strong> One map holds up to 10,000 records; you have {r.totalCount.toLocaleString()}. Filter further or spread layers across multiple maps.</span>
+              <span>
+                <strong>Over the My Maps limit.</strong> One map holds up to 10,000 records; you
+                have {r.totalCount.toLocaleString()}. Filter further or spread layers across
+                multiple maps.
+              </span>
             </div>
           )}
         </section>
@@ -1167,9 +1312,15 @@ End: ${pv.duration.endTimestamp}]]></description>
             <span className="flex items-center gap-2.5 text-sm font-medium">
               <Terminal size={16} aria-hidden="true" />
               Processing log
-              <span className="font-mono text-xs font-normal text-[oklch(0.66_0.01_260)]">{r.processingLogs.length} lines</span>
+              <span className="font-mono text-xs font-normal text-[oklch(0.66_0.01_260)]">
+                {r.processingLogs.length} lines
+              </span>
             </span>
-            <ChevronDown size={16} aria-hidden="true" className={`transition-transform duration-200 ${isLogsOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              className={`transition-transform duration-200 ${isLogsOpen ? 'rotate-180' : ''}`}
+            />
           </button>
           {isLogsOpen && (
             <div id="processing-log" className="flex flex-col gap-3 px-5 pb-5">
@@ -1181,7 +1332,11 @@ End: ${pv.duration.endTimestamp}]]></description>
                   <div
                     key={i}
                     className={`wrap-anywhere whitespace-pre-wrap ${
-                      log.includes('ERROR') ? 'text-[oklch(0.72_0.16_25)]' : log.includes('===') ? 'text-[oklch(0.86_0.12_90)]' : ''
+                      log.includes('ERROR')
+                        ? 'text-[oklch(0.72_0.16_25)]'
+                        : log.includes('===')
+                          ? 'text-[oklch(0.86_0.12_90)]'
+                          : ''
                     }`}
                   >
                     {log}
@@ -1190,7 +1345,14 @@ End: ${pv.duration.endTimestamp}]]></description>
               </div>
               <button
                 type="button"
-                onClick={() => downloadFile(r.processingLogs.join('\n'), 'processing_logs.txt', 'text/plain', false)}
+                onClick={() =>
+                  downloadFile(
+                    r.processingLogs.join('\n'),
+                    'processing_logs.txt',
+                    'text/plain',
+                    false,
+                  )
+                }
                 className="flex h-9 cursor-pointer items-center gap-2 self-start rounded-[9px] border border-[oklch(0.4_0.015_260)] px-3.5 text-[13px] font-medium text-[oklch(0.9_0.01_260)] hover:bg-[oklch(0.26_0.015_260)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <Download size={14} aria-hidden="true" />
@@ -1206,7 +1368,6 @@ End: ${pv.duration.endTimestamp}]]></description>
   return (
     <div className="min-h-screen bg-page px-5 pt-12 pb-8 font-sans text-ink">
       <div className="mx-auto flex max-w-[1040px] flex-col gap-5">
-
         {/* Header */}
         <header className="flex flex-wrap items-center justify-between gap-4 pb-3">
           <div className="flex items-center gap-3.5">
@@ -1214,8 +1375,12 @@ End: ${pv.duration.endTimestamp}]]></description>
               <MapPin size={22} aria-hidden="true" />
             </div>
             <div>
-              <h1 className="m-0 text-[22px] leading-[1.2] font-bold tracking-[-0.02em]">Google Maps Timeline Converter</h1>
-              <p className="m-0 mt-0.5 text-sm text-muted">Merge, clean and convert Google Maps location history</p>
+              <h1 className="m-0 text-[22px] leading-[1.2] font-bold tracking-[-0.02em]">
+                Google Maps Timeline Converter
+              </h1>
+              <p className="m-0 mt-0.5 text-sm text-muted">
+                Merge, clean and convert Google Maps location history
+              </p>
             </div>
           </div>
           <a
@@ -1233,7 +1398,9 @@ End: ${pv.duration.endTimestamp}]]></description>
         </header>
 
         <p className="-mt-2 mb-1 text-[17px] leading-[1.6] text-pretty text-body">
-          Google changed the Timeline format in 2024, splitting your history between old Takeout files and a new phone export. This tool merges both into one clean file you can map, sized to fit Google My Maps' 2,000-records-per-layer limit. Your files never leave your browser.
+          Google changed the Timeline format in 2024, splitting your history between old Takeout
+          files and a new phone export. This tool merges both into one clean file you can map, sized
+          to fit Google My Maps' 2,000-records-per-layer limit. Your files never leave your browser.
         </p>
 
         {/* How it works */}
@@ -1254,7 +1421,11 @@ End: ${pv.duration.endTimestamp}]]></description>
                 <Lock size={14} aria-hidden="true" />
                 Runs in your browser
               </span>
-              <ChevronDown size={18} aria-hidden="true" className={`transition-transform duration-200 ${isIntroExpanded ? 'rotate-180' : ''}`} />
+              <ChevronDown
+                size={18}
+                aria-hidden="true"
+                className={`transition-transform duration-200 ${isIntroExpanded ? 'rotate-180' : ''}`}
+              />
             </span>
           </button>
 
@@ -1265,14 +1436,35 @@ End: ${pv.duration.endTimestamp}]]></description>
                   <span className="font-mono text-xs font-medium text-primary">01 · PRE-2024</span>
                   <p className="m-0 text-[15px] font-semibold">Old data from Takeout</p>
                   <p className="m-0 text-sm leading-[1.55] text-muted">
-                    Export "Location History" from <a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer" className={linkClass}>Google Takeout</a>. Find files like <code className="rounded border border-line bg-white px-[5px] py-px font-mono text-[13px]">2018_JANUARY.json</code>.
+                    Export "Location History" from{' '}
+                    <a
+                      href="https://takeout.google.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      Google Takeout
+                    </a>
+                    . Find files like{' '}
+                    <code className="rounded border border-line bg-white px-[5px] py-px font-mono text-[13px]">
+                      2018_JANUARY.json
+                    </code>
+                    .
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 rounded-xl bg-tile p-4">
                   <span className="font-mono text-xs font-medium text-primary">02 · 2024+</span>
                   <p className="m-0 text-[15px] font-semibold">New data from your phone</p>
                   <p className="m-0 text-sm leading-[1.55] text-muted">
-                    Settings → Location → Location Services → Timeline → <strong className="font-semibold text-[oklch(0.25_0.02_260)]">Export Timeline Data</strong>. Copy <code className="rounded border border-line bg-white px-[5px] py-px font-mono text-[13px]">Timeline.json</code> to your computer.
+                    Settings → Location → Location Services → Timeline →{' '}
+                    <strong className="font-semibold text-[oklch(0.25_0.02_260)]">
+                      Export Timeline Data
+                    </strong>
+                    . Copy{' '}
+                    <code className="rounded border border-line bg-white px-[5px] py-px font-mono text-[13px]">
+                      Timeline.json
+                    </code>{' '}
+                    to your computer.
                   </p>
                   <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-[oklch(0.96_0.025_25)] px-2 py-[3px] text-xs font-medium text-danger-ink">
                     <CircleAlert size={12} aria-hidden="true" />
@@ -1283,7 +1475,8 @@ End: ${pv.duration.endTimestamp}]]></description>
                   <span className="font-mono text-xs font-medium text-primary">03 · CONVERT</span>
                   <p className="m-0 text-[15px] font-semibold">Upload everything at once</p>
                   <p className="m-0 text-sm leading-[1.55] text-muted">
-                    Drop <strong className="font-semibold text-[oklch(0.25_0.02_260)]">all</strong> your old and new JSON files below, process, then download.
+                    Drop <strong className="font-semibold text-[oklch(0.25_0.02_260)]">all</strong>{' '}
+                    your old and new JSON files below, process, then download.
                   </p>
                 </div>
               </div>
@@ -1296,7 +1489,9 @@ End: ${pv.duration.endTimestamp}]]></description>
           <div className="flex flex-col gap-5">
             <section className={`${cardClass} flex flex-col gap-4 p-5`}>
               <div className="flex items-baseline justify-between gap-3">
-                <h2 className="m-0 text-[17px] font-semibold tracking-[-0.01em]">Your timeline files</h2>
+                <h2 className="m-0 text-[17px] font-semibold tracking-[-0.01em]">
+                  Your timeline files
+                </h2>
                 {hasFiles && (
                   <button
                     type="button"
@@ -1339,11 +1534,15 @@ End: ${pv.duration.endTimestamp}]]></description>
                   className="hidden"
                   tabIndex={-1}
                 />
-                <div className={`flex h-11 w-11 items-center justify-center rounded-full ${isDragging ? 'bg-primary text-white' : 'bg-white text-muted'}`}>
+                <div
+                  className={`flex h-11 w-11 items-center justify-center rounded-full ${isDragging ? 'bg-primary text-white' : 'bg-white text-muted'}`}
+                >
                   <Upload size={20} aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="m-0 text-[15px] font-semibold">{isDragging ? 'Drop to add files' : 'Drop your JSON files here'}</p>
+                  <p className="m-0 text-[15px] font-semibold">
+                    {isDragging ? 'Drop to add files' : 'Drop your JSON files here'}
+                  </p>
                   <p className="m-0 mt-1 text-[13px] text-muted">
                     or <span className="font-medium text-link">browse</span> · .json files only
                   </p>
@@ -1355,16 +1554,37 @@ End: ${pv.duration.endTimestamp}]]></description>
                   {files.map(({ id, file, format }) => {
                     const tag = FORMAT_TAGS[format];
                     return (
-                      <li key={id} className="flex items-center gap-2.5 border-b border-divider py-1 pr-1.5 pl-2.5 last:border-b-0">
-                        <FileJson size={14} aria-hidden="true" className={`flex-none ${format === 'unknown' ? 'text-danger' : 'text-faint'}`} />
-                        <span className="min-w-0 flex-1 truncate text-[13px] text-body" title={file.name}>{file.name}</span>
+                      <li
+                        key={id}
+                        className="flex items-center gap-2.5 border-b border-divider py-1 pr-1.5 pl-2.5 last:border-b-0"
+                      >
+                        <FileJson
+                          size={14}
+                          aria-hidden="true"
+                          className={`flex-none ${format === 'unknown' ? 'text-danger' : 'text-faint'}`}
+                        />
+                        <span
+                          className="min-w-0 flex-1 truncate text-[13px] text-body"
+                          title={file.name}
+                        >
+                          {file.name}
+                        </span>
                         {tag && (
-                          <span className={`rounded-full px-1.5 py-px font-mono text-[10.5px] font-medium ${tag.className}`}>{tag.label}</span>
+                          <span
+                            className={`rounded-full px-1.5 py-px font-mono text-[10.5px] font-medium ${tag.className}`}
+                          >
+                            {tag.label}
+                          </span>
                         )}
-                        <span className="w-[52px] text-right font-mono text-[11.5px] text-muted">{formatFileSize(file.size)}</span>
+                        <span className="w-[52px] text-right font-mono text-[11.5px] text-muted">
+                          {formatFileSize(file.size)}
+                        </span>
                         <button
                           type="button"
-                          onClick={(e) => { e.stopPropagation(); removeFile(id); }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            removeFile(id);
+                          }}
                           aria-label={`Remove ${file.name}`}
                           title="Remove file"
                           className={`relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-faint before:absolute before:-inset-x-2 before:-inset-y-1 before:content-[''] hover:bg-danger-tint hover:text-danger-ink ${focusRing}`}
@@ -1423,25 +1643,37 @@ End: ${pv.duration.endTimestamp}]]></description>
 
         {/* Error */}
         {error && (
-          <div role="alert" className="flex gap-3 rounded-xl border border-danger-line bg-danger-tint p-4">
+          <div
+            role="alert"
+            className="flex gap-3 rounded-xl border border-danger-line bg-danger-tint p-4"
+          >
             <CircleAlert size={20} className="mt-px flex-none text-danger" aria-hidden="true" />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <p className="m-0 text-[15px] font-semibold text-[oklch(0.4_0.15_25)] wrap-anywhere">
                 {error.fileName ? `Couldn't read ${error.fileName}` : 'Something went wrong'}
               </p>
-              <p className="m-0 text-[13.5px] leading-[1.55] text-danger-ink wrap-anywhere">{error.message}</p>
+              <p className="m-0 text-[13.5px] leading-[1.55] text-danger-ink wrap-anywhere">
+                {error.message}
+              </p>
               {failedFileLabel && (
                 <button
                   type="button"
                   onClick={retryWithoutFailedFile}
                   className={`mt-1 max-w-full cursor-pointer self-start rounded-lg border border-danger-line bg-white px-2.5 py-1.5 text-left text-[13px] font-medium text-danger-ink wrap-anywhere hover:bg-danger-tint ${focusRing}`}
                 >
-                  {files.length > 1 ? `Remove ${failedFileLabel} and retry` : `Remove ${failedFileLabel}`}
+                  {files.length > 1
+                    ? `Remove ${failedFileLabel} and retry`
+                    : `Remove ${failedFileLabel}`}
                 </button>
               )}
               <p className="m-0 mt-1.5 text-[13px] text-danger-ink">
                 Need to report an issue?{' '}
-                <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-danger-ink underline underline-offset-2">
+                <a
+                  href={ISSUES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-danger-ink underline underline-offset-2"
+                >
                   Open a GitHub issue
                 </a>
               </p>
@@ -1454,12 +1686,43 @@ End: ${pv.duration.endTimestamp}]]></description>
         {/* Footer */}
         <footer className="mt-7 flex flex-wrap justify-between gap-2.5 border-t border-line pt-5 text-[13px] text-muted">
           <span>
-            Built by <a href="https://www.facebook.com/scivolette" target="_blank" rel="noopener noreferrer" className="font-medium text-body">Brandon Scivolette</a> for travelers and data nerds.
+            Built by{' '}
+            <a
+              href="https://www.facebook.com/scivolette"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-body"
+            >
+              Brandon Scivolette
+            </a>{' '}
+            for travelers and data nerds.
           </span>
           <span className="flex gap-3.5">
-            <a href="https://github.com/BrandonML/google-maps-timeline-converter" target="_blank" rel="noopener noreferrer" className="text-inherit">GitHub</a>
-            <a href="https://linke.ro/brandon" target="_blank" rel="noopener noreferrer" className="text-inherit">Linke</a>
-            <a href={BUY_ME_A_COFFEE_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackSupportClick('footer_link')} className="text-inherit">Buy me a coffee</a>
+            <a
+              href="https://github.com/BrandonML/google-maps-timeline-converter"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-inherit"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://linke.ro/brandon"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-inherit"
+            >
+              Linke
+            </a>
+            <a
+              href={BUY_ME_A_COFFEE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackSupportClick('footer_link')}
+              className="text-inherit"
+            >
+              Buy me a coffee
+            </a>
           </span>
         </footer>
       </div>

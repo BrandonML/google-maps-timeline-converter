@@ -51,7 +51,10 @@ describe('sniffFileFormat', () => {
     const markerInSample = new File([`{"semanticSegments":[]${filler}}`], 'Timeline.json');
     expect(await sniffFileFormat(markerInSample)).toBe('current');
 
-    const markerBeyondSample = new File([`{"rawSignals":[]${filler},"semanticSegments":[]}`], 'Timeline.json');
+    const markerBeyondSample = new File(
+      [`{"rawSignals":[]${filler},"semanticSegments":[]}`],
+      'Timeline.json',
+    );
     expect(await sniffFileFormat(markerBeyondSample)).toBe('unverified');
   });
 });
