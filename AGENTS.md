@@ -16,6 +16,7 @@ Client-side app that merges, converts and cleans Google Maps Timeline exports (J
 |---|---|
 | Install | `npm ci` |
 | Dev | `npm run dev` (http://localhost:5173) |
+| Format | `npm run format` (check: `npm run format:check`; skips `docs/`, `index.html`, markdown, `tools/`) |
 | Lint | `npm run lint` |
 | Type check | `npx tsc --noEmit` |
 | Test | `npm test` (Vitest) |
@@ -23,7 +24,7 @@ Client-side app that merges, converts and cleans Google Maps Timeline exports (J
 
 ## 3. Layout and repo rules
 - `src/App.tsx` main component; `src/components/` small UI pieces; `src/lib/` pure helpers with unit tests (format detection, formatting); `src/index.css` Tailwind v4 import plus design tokens.
-- `docs/` is generated build output served by GitHub Pages. Never edit it by hand. The Husky pre-commit hook runs `npm run build` and stages `docs/`; commit the rebuilt `docs/` with the source change that caused it.
+- `docs/` is generated build output served by GitHub Pages. Never edit it by hand. The Husky pre-commit hook runs format check, lint, tests and `npm run build`, then stages `docs/`; commit the rebuilt `docs/` with the source change that caused it.
 - Tailwind v4 only: use `@import "tailwindcss";`, never v3 `@tailwind` directives.
 - `tools/` holds the optional Google Sheets Apps Script (place-name lookup) with its own README. Its Maps API key is entered by the user, never committed.
 - Privacy: no analytics, no uploads. Test data must be synthetic; never commit real location history.
@@ -32,7 +33,7 @@ Client-side app that merges, converts and cleans Google Maps Timeline exports (J
 New logic in `src/lib/` ships with Vitest tests in the same PR. UI changes: manual check with a sample old-format and new-format file, on mobile and desktop widths, with default, loading, empty and error states.
 
 ## 5. Release and deploy
-CI (`.github/workflows/test-and-build.yml`, job "Lint, Test & Build") runs tsc, lint, tests, build, a `docs/` freshness check and output checks on PRs and `main`. Deploy is GitHub Pages from `docs/` on `main`: merging a change that touches `src/`, `index.html`, `public/` or build config changes `docs/` and ships; docs-only (README, tools, AGENTS.md) changes leave `docs/` untouched and ship nothing. After merge, load the live page and confirm the change. Tagging: `tag-release.yml` tags `v<package.json version>` and creates GitHub Release notes. It is inert while the version is `0.0.0`; set a real version (suggest `1.0.0`) in a release PR to start tagging.
+CI (`.github/workflows/test-and-build.yml`, job "Lint, Test & Build") runs tsc, format check, lint, tests, blocking `npm audit` (high), build, a `docs/` freshness check and output checks on PRs and `main`. Deploy is GitHub Pages from `docs/` on `main`: merging a change that touches `src/`, `index.html`, `public/` or build config changes `docs/` and ships; docs-only (README, tools, AGENTS.md) changes leave `docs/` untouched and ship nothing. After merge, load the live page and confirm the change. Tagging: `tag-release.yml` tags `v<package.json version>` and creates GitHub Release notes. It is inert while the version is `0.0.0`; set a real version (suggest `1.0.0`) in a release PR to start tagging.
 
 ## 6. Docs map (if you change X, check Y; then search the whole repo)
 | Change | Check |

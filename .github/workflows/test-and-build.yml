@@ -38,6 +38,9 @@ jobs:
         run: npx tsc --noEmit
         continue-on-error: false
 
+      - name: Check formatting
+        run: npm run format:check
+
       - name: Run ESLint
         run: npm run lint
         continue-on-error: false
@@ -94,7 +97,6 @@ jobs:
 
       - name: Audit dependencies
         run: npm audit --audit-level=high
-        continue-on-error: true # make blocking once the baseline is clean
 
       - name: Upload build artifacts
         if: always()
