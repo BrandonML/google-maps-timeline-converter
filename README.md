@@ -73,7 +73,7 @@ This is a React + TypeScript + Vite application using Tailwind CSS v4 for stylin
 ### Tech Stack
 
 - **React 19** with TypeScript
-- **Vite 7** for fast development and building
+- **Vite 8** for fast development and building
 - **Tailwind CSS v4** via `@tailwindcss/vite` plugin
 - **Lucide React** for icons
 - **Vitest** for unit tests

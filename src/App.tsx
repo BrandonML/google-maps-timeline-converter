@@ -234,7 +234,7 @@ export default function App() {
     const timelineObjects: TimelineObject[] = [];
     const logs: string[] = [];
 
-    let segments: unknown[] = [];
+    let segments: unknown[];
 
     if (Array.isArray(newData)) {
       segments = newData;
@@ -711,7 +711,7 @@ End: ${pv.duration.endTimestamp}]]></description>
           } catch (parseErr) {
             const error = parseErr as Error;
             allLogs.push(`[${file.name}] ERROR: Failed to parse JSON - ${error.message}`);
-            throw new Error(`Failed to parse ${file.name}: ${error.message}`);
+            throw new Error(`Failed to parse ${file.name}: ${error.message}`, { cause: parseErr });
           }
 
           if (Array.isArray(data)) {
